@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-dcs-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAirDcs",
+  "ontologySha256": "272f7e0f43f815d4c03776aef4e4f279243789b88e8501165147fc9af42c0264",
+  "ontologyMetadataSha256": "d829cd48ac7cc50a23f93b160f40222f2ed81869fbf666dbb7f258a9fade2a3e",
+  "sdkTreeSha256": "1e76af27b3cb9e88c274a314148269358f78bdc9cd47a796e3df7f640b08df92",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "04d35760a03bd7b4aa9d5123e36f04a74dd48b5cabf8be736e3b283a04e7f2a7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9707fb72084982e1ef65cc712fc879469f2f5381f7cd1fcf24f9bab41e0530d1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ea8b53b9cec8ce8b4e305f011ddfa59144438799cc271ad570c388a0c2a21957"
+    },
+    {
+      "path": "sdk/ontology/actions/acceptBaggage.ts",
+      "sha256": "18ce7585c0a5c8b0dffeaee6d6fa77b9fa1ce692446fdd4f697336c48ac32da9"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceTurnaroundPhase.ts",
+      "sha256": "82f5e87d0cafd9cbd6fe15136b5b88026476af7199875aa870d2249c3f8dd3c8"
+    },
+    {
+      "path": "sdk/ontology/actions/computeLoadSheet.ts",
+      "sha256": "fce92e402364780e2f73bb840f13c66f464ed2e4f53992e922726097d533c3bf"
+    },
+    {
+      "path": "sdk/ontology/actions/issueBoardingPass.ts",
+      "sha256": "d6c16cba28786bc043abf889d1462b833243fc924283ab83ffb5fa30d4c0a5db"
+    },
+    {
+      "path": "sdk/ontology/actions/processCheckIn.ts",
+      "sha256": "82033c5f5ca07da97d203e69612a560c95042b0e14053f43173ce113e596ac8b"
+    },
+    {
+      "path": "sdk/ontology/actions/transmitApis.ts",
+      "sha256": "ab4807a9ba0ce4ed0a77e19f9a2444bd7efde7fca8807034f9e4d2fd8a1d9676"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ffe40a4754db32e5d91dcfb9792c2c0bdc296265785badf515e9c6d4a5046260"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b974af652e31a9b1123d9d1d9d47788411dbafc4310052ea6cb3f91fda8e2ce2"
+    },
+    {
+      "path": "sdk/ontology/objects/ApisTransmission.ts",
+      "sha256": "157b8959a39b611269bd74526dc6e197facdde74eab092fdfe31f37c4a996f35"
+    },
+    {
+      "path": "sdk/ontology/objects/BaggageItem.ts",
+      "sha256": "acf34cc088765a93c8844b695e86189c087f35ca4f5f4c9da06cdaed6e201902"
+    },
+    {
+      "path": "sdk/ontology/objects/BoardingPass.ts",
+      "sha256": "6beec5c444cb0dc347c761eb6b08de15d78a07793e147c5bf402f6033d60a01f"
+    },
+    {
+      "path": "sdk/ontology/objects/CheckInRecord.ts",
+      "sha256": "d2f7efa2d4bccce7db4d7cc4c455d59ad924d3cc892c09d7d4f91c9f989db3b2"
+    },
+    {
+      "path": "sdk/ontology/objects/LoadSheet.ts",
+      "sha256": "e89d7bbffc9926299afa0d3267953c3a154c0c0388789bdc02b57128b9926028"
+    },
+    {
+      "path": "sdk/ontology/objects/TurnaroundEvent.ts",
+      "sha256": "33c46ba8fda6fc5ea8fd354a77aa7885a00276d69405da7b9567fab1c31e48bc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
