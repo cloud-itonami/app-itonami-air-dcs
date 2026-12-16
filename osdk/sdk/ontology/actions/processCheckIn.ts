@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace processCheckIn {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boardingPassIssued: {
-      displayName: 'BoardingPassIssued';
+    baggageCount: {
+      displayName: 'BaggageCount';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
-    checkInChannel: {
-      displayName: 'CheckInChannel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,10 +65,22 @@ export namespace processCheckIn {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     passengerRef: {
       displayName: 'PassengerRef';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     seatAssignment: {
@@ -76,6 +88,12 @@ export namespace processCheckIn {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    specialAssistanceRequested: {
+      displayName: 'SpecialAssistanceRequested';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,12 @@ export namespace processCheckIn {
   };
 
   /**
-   * Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance.
+   * Processes a passenger check-in, assigning a seat and recording baggage count.
    */
   export interface Params {
-    readonly boardingPassIssued?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly baggageCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly checkInChannel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly checkInTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -113,9 +131,15 @@ export namespace processCheckIn {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly passengerRef: ActionParam.PrimitiveType<'string'>;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly seatAssignment: ActionParam.PrimitiveType<'string'>;
+
+    readonly specialAssistanceRequested?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace processCheckIn {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance.
+     * Processes a passenger check-in, assigning a seat and recording baggage count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: processCheckIn.Params,
@@ -140,14 +164,14 @@ export namespace processCheckIn {
 }
 
 /**
- * Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance.
+ * Processes a passenger check-in, assigning a seat and recording baggage count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [boardingPassIssued]
- * @param {ActionParam.PrimitiveType<"string">} [checkInChannel]
+ * @param {ActionParam.PrimitiveType<"integer">} [baggageCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [checkInTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -155,15 +179,18 @@ export namespace processCheckIn {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} passengerRef
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} seatAssignment
+ * @param {ActionParam.PrimitiveType<"boolean">} [specialAssistanceRequested]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface processCheckIn extends ActionDefinition<processCheckIn.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'processCheckIn';
-    description: 'Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance.';
+    description: 'Processes a passenger check-in, assigning a seat and recording baggage count.';
     displayName: 'Process Check-In';
     modifiedEntities: {
       CheckInRecord: {

@@ -16,7 +16,9 @@ export {
   BaggageItem,
   BoardingPass,
   CheckInRecord,
+  RepositoryAnchor,
   LoadSheet,
+  SekaiShushuDomain,
   TurnaroundEvent,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

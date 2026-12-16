@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CheckInRecord } from './CheckInRecord.js';
 import type { LoadSheet } from './LoadSheet.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,30 +18,40 @@ import type {
 
 export namespace BaggageItem {
   export type PropertyKeys =
-    | 'acceptanceTimestamp'
+    | 'acceptedTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'flightNumber'
     | 'governanceStatus'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'reconciled'
+    | 'repositoryAnchorId'
     | 'tagNumber'
     | 'updatedAt'
     | 'validationDigest'
     | 'weightKg';
 
   export interface Links {
-    readonly baggageItems: LoadSheet.ObjectSet;
+    readonly checkInRecord: $SingleLinkAccessor<CheckInRecord>;
+    readonly loadSheets: LoadSheet.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptanceTimestamp'
+     *   display name: 'AcceptedTimestamp'
      */
-    readonly acceptanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly acceptedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +91,21 @@ export namespace BaggageItem {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Reconciled'
+     */
+    readonly reconciled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface BaggageItem extends $ObjectTypeDefinition {
     strictProps: BaggageItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BaggageItem';
-    description: 'A single piece of checked or cabin baggage tracked through acceptance, reconciliation, and loading.';
+    description: 'A single piece of checked or cabin baggage tracked through acceptance and reconciliation.';
     displayName: 'Baggage Item';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface BaggageItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      baggageItems: $ObjectMetadata.Link<LoadSheet, true>;
+      checkInRecord: $ObjectMetadata.Link<CheckInRecord, false>;
+      loadSheets: $ObjectMetadata.Link<LoadSheet, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +185,15 @@ export interface BaggageItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptanceTimestamp'
+       *   display name: 'AcceptedTimestamp'
        */
-      acceptanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      acceptedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +233,21 @@ export interface BaggageItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Reconciled'
+       */
+      reconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

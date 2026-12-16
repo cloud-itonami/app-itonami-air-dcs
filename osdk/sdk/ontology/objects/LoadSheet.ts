@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BaggageItem } from './BaggageItem.js';
 import type { ApisTransmission } from './ApisTransmission.js';
+import type { TurnaroundEvent } from './TurnaroundEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +19,60 @@ import type {
 
 export namespace LoadSheet {
   export type PropertyKeys =
-    | 'computedAt'
+    | 'canonicalTargetId'
+    | 'computedTimestamp'
     | 'createdAt'
+    | 'departureAirport'
+    | 'destinationAirport'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedTakeoffWeight'
     | 'executionMode'
     | 'flightNumber'
-    | 'fuelKg'
     | 'governanceStatus'
-    | 'isFinal'
-    | 'totalPayloadKg'
-    | 'trimSetting'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
+    | 'validated'
     | 'validationDigest';
 
   export interface Links {
     readonly apisTransmissions: ApisTransmission.ObjectSet;
-    readonly loadSheet: $SingleLinkAccessor<BaggageItem>;
+    readonly baggageItem: $SingleLinkAccessor<BaggageItem>;
+    readonly turnaroundEvent: $SingleLinkAccessor<TurnaroundEvent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedTimestamp'
+     */
+    readonly computedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepartureAirport'
+     */
+    readonly departureAirport: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DestinationAirport'
+     */
+    readonly destinationAirport: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +88,12 @@ export namespace LoadSheet {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedTakeoffWeight'
+     */
+    readonly estimatedTakeoffWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,39 +106,33 @@ export namespace LoadSheet {
     /**
      *   property status: active
      *
-     *   display name: 'FuelKg'
-     */
-    readonly fuelKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFinal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalPayloadKg'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalPayloadKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TrimSetting'
-     */
-    readonly trimSetting: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Validated'
+     */
+    readonly validated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface LoadSheet extends $ObjectTypeDefinition {
     strictProps: LoadSheet.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LoadSheet';
-    description: 'A computed load sheet for a flight detailing weight and balance distribution across cargo holds and passenger zones.';
+    description: 'A computed weight-and-balance load sheet for a specific flight departure.';
     displayName: 'Load Sheet';
     icon: {
       type: 'blueprint';
@@ -155,14 +178,15 @@ export interface LoadSheet extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       apisTransmissions: $ObjectMetadata.Link<ApisTransmission, true>;
-      loadSheet: $ObjectMetadata.Link<BaggageItem, false>;
+      baggageItem: $ObjectMetadata.Link<BaggageItem, false>;
+      turnaroundEvent: $ObjectMetadata.Link<TurnaroundEvent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +195,33 @@ export interface LoadSheet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedTimestamp'
+       */
+      computedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepartureAirport'
+       */
+      departureAirport: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DestinationAirport'
+       */
+      destinationAirport: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +237,12 @@ export interface LoadSheet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedTakeoffWeight'
+       */
+      estimatedTakeoffWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,39 +255,33 @@ export interface LoadSheet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuelKg'
-       */
-      fuelKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFinal'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalPayloadKg'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalPayloadKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TrimSetting'
-       */
-      trimSetting: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Validated'
+       */
+      validated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

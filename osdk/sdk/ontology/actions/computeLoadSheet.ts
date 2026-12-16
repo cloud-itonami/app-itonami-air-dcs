@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeLoadSheet {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    computedAt: {
-      displayName: 'ComputedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedTimestamp: {
+      displayName: 'ComputedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -22,6 +28,18 @@ export namespace computeLoadSheet {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    departureAirport: {
+      displayName: 'DepartureAirport';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    destinationAirport: {
+      displayName: 'DestinationAirport';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,6 +53,12 @@ export namespace computeLoadSheet {
       nullable: false;
       type: 'string';
     };
+    estimatedTakeoffWeight: {
+      displayName: 'EstimatedTakeoffWeight';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,41 +71,35 @@ export namespace computeLoadSheet {
       nullable: false;
       type: 'string';
     };
-    fuelKg: {
-      displayName: 'FuelKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isFinal: {
-      displayName: 'IsFinal';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    totalPayloadKg: {
-      displayName: 'TotalPayloadKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    trimSetting: {
-      displayName: 'TrimSetting';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    validated: {
+      displayName: 'Validated';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -92,32 +110,38 @@ export namespace computeLoadSheet {
   };
 
   /**
-   * Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data.
+   * Computes weight-and-balance for a flight based on accepted baggage and passenger manifest.
    */
   export interface Params {
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly departureAirport: ActionParam.PrimitiveType<'string'>;
+
+    readonly destinationAirport: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly estimatedTakeoffWeight?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly flightNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly fuelKg: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalPayloadKg: ActionParam.PrimitiveType<'double'>;
-
-    readonly trimSetting?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validated?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -125,7 +149,7 @@ export namespace computeLoadSheet {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data.
+     * Computes weight-and-balance for a flight based on accepted baggage and passenger manifest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeLoadSheet.Params,
@@ -140,30 +164,33 @@ export namespace computeLoadSheet {
 }
 
 /**
- * Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data.
+ * Computes weight-and-balance for a flight based on accepted baggage and passenger manifest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} departureAirport
+ * @param {ActionParam.PrimitiveType<"string">} destinationAirport
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"double">} [estimatedTakeoffWeight]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flightNumber
- * @param {ActionParam.PrimitiveType<"double">} fuelKg
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
- * @param {ActionParam.PrimitiveType<"double">} totalPayloadKg
- * @param {ActionParam.PrimitiveType<"double">} [trimSetting]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [validated]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeLoadSheet extends ActionDefinition<computeLoadSheet.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeLoadSheet';
-    description: 'Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data.';
+    description: 'Computes weight-and-balance for a flight based on accepted baggage and passenger manifest.';
     displayName: 'Compute Load Sheet';
     modifiedEntities: {
       LoadSheet: {

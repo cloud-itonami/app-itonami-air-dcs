@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-air-dcs")
   (:iri-base "https://itonami.cloud/ns/air-dcs-departure-control#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :air-dcs-departure-control/CheckInRecord
     (:extends [:kotoba/Resource])
-    (:implements [:air-dcs-departure-control/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-dcs-departure-control/entityId)
-    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/passengerRef :air-dcs-departure-control/flightNumber :air-dcs-departure-control/seatAssignment :air-dcs-departure-control/boardingPassIssued :air-dcs-departure-control/checkInTimestamp :air-dcs-departure-control/checkInChannel])
-    (:invariant "A CheckInRecord must have a non-null flightNumber and passengerRef before boardingPassIssued can be true.")
-    (:meaning "gates the transition from passenger arrival to boarding pass issuance"))
-
-  (class :air-dcs-departure-control/BaggageItem
-    (:extends [:kotoba/Resource])
-    (:implements [:air-dcs-departure-control/DomainGovernedArtifact])
-    (:primary-key :air-dcs-departure-control/entityId)
-    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/tagNumber :air-dcs-departure-control/weightKg :air-dcs-departure-control/flightNumber :air-dcs-departure-control/status :air-dcs-departure-control/acceptanceTimestamp])
-    (:invariant "A BaggageItem's status cannot transition to 'loaded' unless its associated LoadSheet has isFinal set to true.")
-    (:meaning "ensures baggage items are matched to their originating flight and load sheet"))
-
-  (class :air-dcs-departure-control/LoadSheet
-    (:extends [:kotoba/Resource])
-    (:implements [:air-dcs-departure-control/DomainGovernedArtifact])
-    (:primary-key :air-dcs-departure-control/entityId)
-    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/flightNumber :air-dcs-departure-control/totalPayloadKg :air-dcs-departure-control/fuelKg :air-dcs-departure-control/trimSetting :air-dcs-departure-control/computedAt :air-dcs-departure-control/isFinal])
-    (:invariant "A LoadSheet with isFinal=true must have computedAt set and totalPayloadKg greater than zero.")
-    (:meaning "validates weight-and-balance computations before finalization"))
-
-  (class :air-dcs-departure-control/ApisTransmission
-    (:extends [:kotoba/Resource])
-    (:implements [:air-dcs-departure-control/DomainGovernedArtifact])
-    (:primary-key :air-dcs-departure-control/entityId)
-    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/flightNumber :air-dcs-departure-control/passengerCount :air-dcs-departure-control/transmittedAt :air-dcs-departure-control/acknowledged :air-dcs-departure-control/destinationCountry])
-    (:invariant "An ApisTransmission cannot have acknowledged=true unless transmittedAt is set and passengerCount is positive.")
-    (:meaning "manages the lifecycle of APIS transmissions to border authorities"))
-
-  (class :air-dcs-departure-control/TurnaroundEvent
-    (:extends [:kotoba/Resource])
-    (:implements [:air-dcs-departure-control/DomainGovernedArtifact])
-    (:primary-key :air-dcs-departure-control/entityId)
-    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/aircraftReg :air-dcs-departure-control/gate :air-dcs-departure-control/eventPhase :air-dcs-departure-control/eventTimestamp :air-dcs-departure-control/isOnTime])
-    (:invariant "TurnaroundEvent eventTimestamp values must be monotonically non-decreasing within the same aircraftReg.")
-    (:meaning "tracks aircraft turnaround phases and enforces chronological ordering"))
+    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/passengerRef :air-dcs-departure-control/flightNumber :air-dcs-departure-control/seatAssignment :air-dcs-departure-control/checkInTimestamp :air-dcs-departure-control/baggageCount :air-dcs-departure-control/specialAssistanceRequested])
+    (:invariant "A check-in may only be processed when the flight is within the check-in window and the passenger PNR is valid.")
+    (:meaning "governed-actor"))
 
   (class :air-dcs-departure-control/BoardingPass
     (:extends [:kotoba/Resource])
-    (:implements [:air-dcs-departure-control/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-dcs-departure-control/entityId)
-    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/passengerRef :air-dcs-departure-control/flightNumber :air-dcs-departure-control/seatAssignment :air-dcs-departure-control/issuanceTimestamp :air-dcs-departure-control/boardingGroup])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An issued boarding pass record linking a passenger to a specific flight and seat for departure control."))
+    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/passengerRef :air-dcs-departure-control/flightNumber :air-dcs-departure-control/gateAssignment :air-dcs-departure-control/boardingZone :air-dcs-departure-control/issuanceTimestamp :air-dcs-departure-control/status])
+    (:invariant "Every accepted baggage item must be reconciled against the load sheet before departure.")
+    (:meaning "governed-artifact"))
 
-  (relation :air-dcs-departure-control/checkInHasBoardingPass
+  (class :air-dcs-departure-control/BaggageItem
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :air-dcs-departure-control/entityId)
+    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/tagNumber :air-dcs-departure-control/weightKg :air-dcs-departure-control/flightNumber :air-dcs-departure-control/acceptedTimestamp :air-dcs-departure-control/reconciled])
+    (:invariant "A load sheet must pass weight-and-balance validation before APIS transmission is permitted.")
+    (:meaning "governed-artifact"))
+
+  (class :air-dcs-departure-control/LoadSheet
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :air-dcs-departure-control/entityId)
+    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/flightNumber :air-dcs-departure-control/departureAirport :air-dcs-departure-control/destinationAirport :air-dcs-departure-control/estimatedTakeoffWeight :air-dcs-departure-control/computedTimestamp :air-dcs-departure-control/validated])
+    (:invariant "APIS transmission is only permitted when the load sheet is validated and the destination country supports the APIS protocol.")
+    (:meaning "governed-actor"))
+
+  (class :air-dcs-departure-control/ApisTransmission
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :air-dcs-departure-control/entityId)
+    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/flightNumber :air-dcs-departure-control/destinationCountry :air-dcs-departure-control/passengerCount :air-dcs-departure-control/transmittedTimestamp :air-dcs-departure-control/acknowledged])
+    (:invariant "Turnaround phases must advance sequentially; no phase may be skipped or reversed.")
+    (:meaning "governed-artifact"))
+
+  (class :air-dcs-departure-control/TurnaroundEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :air-dcs-departure-control/entityId)
+    (:required [:air-dcs-departure-control/entityId :air-dcs-departure-control/aircraftRegistration :air-dcs-departure-control/airportCode :air-dcs-departure-control/phase :air-dcs-departure-control/eventTimestamp :air-dcs-departure-control/onTime])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A ground turnaround phase event tracking aircraft servicing between arrivals and departures."))
+
+  (relation :air-dcs-departure-control/passengerCheckInToBoardingPass
     (:from :air-dcs-departure-control/CheckInRecord)
     (:to :air-dcs-departure-control/BoardingPass)
     (:foreign-key :air-dcs-departure-control/entityId))
 
-  (relation :air-dcs-departure-control/baggageAssignedToFlight
+  (relation :air-dcs-departure-control/checkInRecordToBaggageItem
+    (:from :air-dcs-departure-control/CheckInRecord)
+    (:to :air-dcs-departure-control/BaggageItem)
+    (:foreign-key :air-dcs-departure-control/entityId))
+
+  (relation :air-dcs-departure-control/baggageItemToLoadSheet
     (:from :air-dcs-departure-control/BaggageItem)
     (:to :air-dcs-departure-control/LoadSheet)
     (:foreign-key :air-dcs-departure-control/entityId))
 
-  (relation :air-dcs-departure-control/loadSheetForApis
+  (relation :air-dcs-departure-control/loadSheetToApisTransmission
     (:from :air-dcs-departure-control/LoadSheet)
     (:to :air-dcs-departure-control/ApisTransmission)
     (:foreign-key :air-dcs-departure-control/entityId))
 
-  (relation :air-dcs-departure-control/turnaroundCoversFlight
+  (relation :air-dcs-departure-control/turnaroundEventToLoadSheet
     (:from :air-dcs-departure-control/TurnaroundEvent)
-    (:to :air-dcs-departure-control/CheckInRecord)
+    (:to :air-dcs-departure-control/LoadSheet)
     (:foreign-key :air-dcs-departure-control/entityId))
 
-  (relation :air-dcs-departure-control/apisPassengerBoarding
-    (:from :air-dcs-departure-control/ApisTransmission)
-    (:to :air-dcs-departure-control/BoardingPass)
-    (:foreign-key :air-dcs-departure-control/entityId))
+  (cross-relation :air-dcs-departure-control/airDcsDepartureControlToRepositoryAnchor
+    (:from :air-dcs-departure-control/CheckInRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :air-dcs-departure-control/repositoryAnchorId))
 
-  (action :air-dcs-departure-control/issue-boarding-pass
-    (:target :air-dcs-departure-control/BoardingPass)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Issues a boarding pass for a passenger on a given flight, assigning a seat and boarding group."))
-
-  (action :air-dcs-departure-control/accept-baggage
-    (:target :air-dcs-departure-control/BaggageItem)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Accepts a piece of baggage for a flight, recording weight and assigning a tag number."))
-
-  (action :air-dcs-departure-control/compute-load-sheet
-    (:target :air-dcs-departure-control/LoadSheet)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data."))
-
-  (action :air-dcs-departure-control/transmit-apis
-    (:target :air-dcs-departure-control/ApisTransmission)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Sends an APIS transmission to border authorities for a flight's passenger manifest."))
-
-  (action :air-dcs-departure-control/advance-turnaround-phase
-    (:target :air-dcs-departure-control/TurnaroundEvent)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Records the progression of an aircraft through a turnaround phase with timing data."))
+  (cross-relation :air-dcs-departure-control/airDcsDepartureControlToCanonicalParent
+    (:from :air-dcs-departure-control/CheckInRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :air-dcs-departure-control/canonicalTargetId))
 
   (action :air-dcs-departure-control/process-check-in
     (:target :air-dcs-departure-control/CheckInRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance."))
+    (:meaning "Processes a passenger check-in, assigning a seat and recording baggage count."))
+
+  (action :air-dcs-departure-control/issue-boarding-pass
+    (:target :air-dcs-departure-control/BoardingPass)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a boarding pass for a checked-in passenger with gate and zone assignment."))
+
+  (action :air-dcs-departure-control/accept-baggage
+    (:target :air-dcs-departure-control/BaggageItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Accepts a baggage item at the departure counter and assigns a tag number."))
+
+  (action :air-dcs-departure-control/compute-load-sheet
+    (:target :air-dcs-departure-control/LoadSheet)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes weight-and-balance for a flight based on accepted baggage and passenger manifest."))
+
+  (action :air-dcs-departure-control/transmit-apis
+    (:target :air-dcs-departure-control/ApisTransmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transmits advance passenger information to the destination country authority."))
+
+  (action :air-dcs-departure-control/advance-turnaround-phase
+    (:target :air-dcs-departure-control/TurnaroundEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the aircraft turnaround to the next servicing phase."))
 
 )

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CheckInRecord } from './CheckInRecord.js';
+import type { LoadSheet } from './LoadSheet.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace TurnaroundEvent {
   export type PropertyKeys =
-    | 'aircraftReg'
+    | 'aircraftRegistration'
+    | 'airportCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventPhase'
     | 'eventTimestamp'
     | 'executionMode'
-    | 'gate'
     | 'governanceStatus'
-    | 'isOnTime'
+    | 'onTime'
+    | 'ontologyVerificationState'
+    | 'phase'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly checkInRecords: CheckInRecord.ObjectSet;
+    readonly loadSheets: LoadSheet.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AircraftReg'
+     *   display name: 'AircraftRegistration'
      */
-    readonly aircraftReg: $PropType['string'] | undefined;
+    readonly aircraftRegistration: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AirportCode'
+     */
+    readonly airportCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +77,6 @@ export namespace TurnaroundEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EventPhase'
-     */
-    readonly eventPhase: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EventTimestamp'
      */
     readonly eventTimestamp: $PropType['timestamp'] | undefined;
@@ -80,21 +89,33 @@ export namespace TurnaroundEvent {
     /**
      *   property status: active
      *
-     *   display name: 'Gate'
-     */
-    readonly gate: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOnTime'
+     *   display name: 'OnTime'
      */
-    readonly isOnTime: $PropType['boolean'] | undefined;
+    readonly onTime: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Phase'
+     */
+    readonly phase: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface TurnaroundEvent extends $ObjectTypeDefinition {
     strictProps: TurnaroundEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TurnaroundEvent';
-    description: 'A tracked event in the aircraft turnaround process, from gate arrival through departure, with timing and status.';
+    description: 'A ground turnaround phase event tracking aircraft servicing between arrivals and departures.';
     displayName: 'Turnaround Event';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface TurnaroundEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checkInRecords: $ObjectMetadata.Link<CheckInRecord, true>;
+      loadSheets: $ObjectMetadata.Link<LoadSheet, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface TurnaroundEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AircraftReg'
+       *   display name: 'AircraftRegistration'
        */
-      aircraftReg: $PropertyDef<'string', 'nullable', 'single'>;
+      aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AirportCode'
+       */
+      airportCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +218,6 @@ export interface TurnaroundEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventPhase'
-       */
-      eventPhase: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EventTimestamp'
        */
       eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -203,21 +230,33 @@ export interface TurnaroundEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Gate'
-       */
-      gate: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOnTime'
+       *   display name: 'OnTime'
        */
-      isOnTime: $PropertyDef<'boolean', 'nullable', 'single'>;
+      onTime: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Phase'
+       */
+      phase: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
