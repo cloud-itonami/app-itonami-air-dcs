@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acceptBaggage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptanceTimestamp: {
-      displayName: 'AcceptanceTimestamp';
+    acceptedTimestamp: {
+      displayName: 'AcceptedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,8 +59,20 @@ export namespace acceptBaggage {
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reconciled: {
+      displayName: 'Reconciled';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,12 @@ export namespace acceptBaggage {
   };
 
   /**
-   * Accepts a piece of baggage for a flight, recording weight and assigning a tag number.
+   * Accepts a baggage item at the departure counter and assigns a tag number.
    */
   export interface Params {
-    readonly acceptanceTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly acceptedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,7 +123,11 @@ export namespace acceptBaggage {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reconciled?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly tagNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace acceptBaggage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Accepts a piece of baggage for a flight, recording weight and assigning a tag number.
+     * Accepts a baggage item at the departure counter and assigns a tag number.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acceptBaggage.Params,
@@ -132,20 +156,23 @@ export namespace acceptBaggage {
 }
 
 /**
- * Accepts a piece of baggage for a flight, recording weight and assigning a tag number.
+ * Accepts a baggage item at the departure counter and assigns a tag number.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [acceptanceTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [acceptedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reconciled]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} tagNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace acceptBaggage {
 export interface acceptBaggage extends ActionDefinition<acceptBaggage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acceptBaggage';
-    description: 'Accepts a piece of baggage for a flight, recording weight and assigning a tag number.';
+    description: 'Accepts a baggage item at the departure counter and assigns a tag number.';
     displayName: 'Accept Baggage';
     modifiedEntities: {
       BaggageItem: {

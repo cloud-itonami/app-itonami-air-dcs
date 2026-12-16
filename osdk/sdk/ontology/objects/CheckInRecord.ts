@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BoardingPass } from './BoardingPass.js';
-import type { TurnaroundEvent } from './TurnaroundEvent.js';
+import type { BaggageItem } from './BaggageItem.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,8 +20,8 @@ import type {
 
 export namespace CheckInRecord {
   export type PropertyKeys =
-    | 'boardingPassIssued'
-    | 'checkInChannel'
+    | 'baggageCount'
+    | 'canonicalTargetId'
     | 'checkInTimestamp'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,29 +29,34 @@ export namespace CheckInRecord {
     | 'executionMode'
     | 'flightNumber'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'passengerRef'
+    | 'repositoryAnchorId'
     | 'seatAssignment'
+    | 'specialAssistanceRequested'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly baggageItems: BaggageItem.ObjectSet;
     readonly boardingPasses: BoardingPass.ObjectSet;
-    readonly turnaroundEvent: $SingleLinkAccessor<TurnaroundEvent>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoardingPassIssued'
+     *   display name: 'BaggageCount'
      */
-    readonly boardingPassIssued: $PropType['boolean'] | undefined;
+    readonly baggageCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckInChannel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkInChannel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +102,33 @@ export namespace CheckInRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassengerRef'
      */
     readonly passengerRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SeatAssignment'
      */
     readonly seatAssignment: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecialAssistanceRequested'
+     */
+    readonly specialAssistanceRequested: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface CheckInRecord extends $ObjectTypeDefinition {
     strictProps: CheckInRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CheckInRecord';
-    description: 'A passenger check-in event for a specific flight, capturing seat assignment, boarding pass issuance, and check-in status.';
+    description: 'A passenger check-in event at the departure control counter or kiosk.';
     displayName: 'Check-In Record';
     icon: {
       type: 'blueprint';
@@ -155,14 +180,16 @@ export interface CheckInRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      baggageItems: $ObjectMetadata.Link<BaggageItem, true>;
       boardingPasses: $ObjectMetadata.Link<BoardingPass, true>;
-      turnaroundEvent: $ObjectMetadata.Link<TurnaroundEvent, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +198,15 @@ export interface CheckInRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoardingPassIssued'
+       *   display name: 'BaggageCount'
        */
-      boardingPassIssued: $PropertyDef<'boolean', 'nullable', 'single'>;
+      baggageCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckInChannel'
+       *   display name: 'CanonicalTargetId'
        */
-      checkInChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +252,33 @@ export interface CheckInRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassengerRef'
        */
       passengerRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SeatAssignment'
        */
       seatAssignment: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecialAssistanceRequested'
+       */
+      specialAssistanceRequested: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CheckInRecord } from './CheckInRecord.js';
-import type { ApisTransmission } from './ApisTransmission.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +17,24 @@ import type {
 
 export namespace BoardingPass {
   export type PropertyKeys =
-    | 'boardingGroup'
+    | 'boardingZone'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'flightNumber'
+    | 'gateAssignment'
     | 'governanceStatus'
     | 'issuanceTimestamp'
+    | 'ontologyVerificationState'
     | 'passengerRef'
-    | 'seatAssignment'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly apisTransmission: $SingleLinkAccessor<ApisTransmission>;
     readonly checkInRecord: $SingleLinkAccessor<CheckInRecord>;
   }
 
@@ -40,9 +42,15 @@ export namespace BoardingPass {
     /**
      *   property status: active
      *
-     *   display name: 'BoardingGroup'
+     *   display name: 'BoardingZone'
      */
-    readonly boardingGroup: $PropType['string'] | undefined;
+    readonly boardingZone: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +84,12 @@ export namespace BoardingPass {
     /**
      *   property status: active
      *
+     *   display name: 'GateAssignment'
+     */
+    readonly gateAssignment: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -88,15 +102,27 @@ export namespace BoardingPass {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassengerRef'
      */
     readonly passengerRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeatAssignment'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly seatAssignment: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface BoardingPass extends $ObjectTypeDefinition {
     strictProps: BoardingPass.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BoardingPass';
-    description: 'An issued boarding pass record linking a passenger to a specific flight and seat for departure control.';
+    description: 'An issued boarding pass linked to a passenger check-in event.';
     displayName: 'Boarding Pass';
     icon: {
       type: 'blueprint';
@@ -148,13 +174,12 @@ export interface BoardingPass extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      apisTransmission: $ObjectMetadata.Link<ApisTransmission, false>;
       checkInRecord: $ObjectMetadata.Link<CheckInRecord, false>;
     };
     pluralDisplayName: '';
@@ -164,9 +189,15 @@ export interface BoardingPass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoardingGroup'
+       *   display name: 'BoardingZone'
        */
-      boardingGroup: $PropertyDef<'string', 'nullable', 'single'>;
+      boardingZone: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +231,12 @@ export interface BoardingPass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GateAssignment'
+       */
+      gateAssignment: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,15 +249,27 @@ export interface BoardingPass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassengerRef'
        */
       passengerRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatAssignment'
+       *   display name: 'RepositoryAnchorId'
        */
-      seatAssignment: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

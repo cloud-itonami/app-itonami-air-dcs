@@ -2,7 +2,7 @@
   "actionTypes": {
     "accept-baggage": {
       "apiName": "accept-baggage",
-      "description": "Accepts a piece of baggage for a flight, recording weight and assigning a tag number.",
+      "description": "Accepts a baggage item at the departure counter and assigns a tag number.",
       "displayName": "Accept Baggage",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "acceptanceTimestamp": {
+        "acceptedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AcceptanceTimestamp",
+          "displayName": "AcceptedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -118,12 +127,30 @@
             }
           }
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reconciled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Reconciled",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "advance-turnaround-phase": {
       "apiName": "advance-turnaround-phase",
-      "description": "Records the progression of an aircraft through a turnaround phase with timing data.",
+      "description": "Advances the aircraft turnaround to the next servicing phase.",
       "displayName": "Advance Turnaround Phase",
       "operations": [
         {
@@ -178,13 +205,31 @@
         }
       ],
       "parameters": {
-        "aircraftReg": {
+        "aircraftRegistration": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AircraftReg",
+          "displayName": "AircraftRegistration",
           "required": true,
+          "typeClasses": []
+        },
+        "airportCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AirportCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -211,15 +256,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventPhase",
           "required": true,
           "typeClasses": []
         },
@@ -259,15 +295,6 @@
             }
           }
         },
-        "gate": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Gate",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -303,12 +330,39 @@
             }
           }
         },
-        "isOnTime": {
+        "onTime": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOnTime",
+          "displayName": "OnTime",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "phase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Phase",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "compute-load-sheet": {
       "apiName": "compute-load-sheet",
-      "description": "Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data.",
+      "description": "Computes weight-and-balance for a flight based on accepted baggage and passenger manifest.",
       "displayName": "Compute Load Sheet",
       "operations": [
         {
@@ -345,12 +399,21 @@
         }
       ],
       "parameters": {
-        "computedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ComputedAt",
+          "displayName": "ComputedTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -360,6 +423,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "departureAirport": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DepartureAirport",
+          "required": true,
+          "typeClasses": []
+        },
+        "destinationAirport": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationAirport",
           "required": true,
           "typeClasses": []
         },
@@ -379,6 +460,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedTakeoffWeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedTakeoffWeight",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -414,15 +504,6 @@
           },
           "description": "",
           "displayName": "FlightNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "fuelKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FuelKg",
           "required": true,
           "typeClasses": []
         },
@@ -461,30 +542,21 @@
             }
           }
         },
-        "isFinal": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsFinal",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalPayloadKg": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalPayloadKg",
-          "required": true,
-          "typeClasses": []
-        },
-        "trimSetting": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TrimSetting",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,6 +566,15 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Validated",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +593,7 @@
     },
     "issue-boarding-pass": {
       "apiName": "issue-boarding-pass",
-      "description": "Issues a boarding pass for a passenger on a given flight, assigning a seat and boarding group.",
+      "description": "Issues a boarding pass for a checked-in passenger with gate and zone assignment.",
       "displayName": "Issue Boarding Pass",
       "operations": [
         {
@@ -521,12 +602,21 @@
         }
       ],
       "parameters": {
-        "boardingGroup": {
+        "boardingZone": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BoardingGroup",
+          "displayName": "BoardingZone",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -590,6 +680,15 @@
           },
           "description": "",
           "displayName": "FlightNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateAssignment": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateAssignment",
           "required": true,
           "typeClasses": []
         },
@@ -637,6 +736,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passengerRef": {
           "dataType": {
             "type": "string"
@@ -646,13 +754,22 @@
           "required": true,
           "typeClasses": []
         },
-        "seatAssignment": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeatAssignment",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +796,7 @@
     },
     "process-check-in": {
       "apiName": "process-check-in",
-      "description": "Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance.",
+      "description": "Processes a passenger check-in, assigning a seat and recording baggage count.",
       "displayName": "Process Check-In",
       "operations": [
         {
@@ -688,21 +805,21 @@
         }
       ],
       "parameters": {
-        "boardingPassIssued": {
+        "baggageCount": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "BoardingPassIssued",
+          "displayName": "BaggageCount",
           "required": false,
           "typeClasses": []
         },
-        "checkInChannel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckInChannel",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -813,6 +930,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passengerRef": {
           "dataType": {
             "type": "string"
@@ -822,6 +948,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "seatAssignment": {
           "dataType": {
             "type": "string"
@@ -829,6 +964,15 @@
           "description": "",
           "displayName": "SeatAssignment",
           "required": true,
+          "typeClasses": []
+        },
+        "specialAssistanceRequested": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SpecialAssistanceRequested",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -855,7 +999,7 @@
     },
     "transmit-apis": {
       "apiName": "transmit-apis",
-      "description": "Sends an APIS transmission to border authorities for a flight's passenger manifest.",
+      "description": "Transmits advance passenger information to the destination country authority.",
       "displayName": "Transmit APIS",
       "operations": [
         {
@@ -870,6 +1014,15 @@
           },
           "description": "",
           "displayName": "Acknowledged",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -888,7 +1041,7 @@
           },
           "description": "",
           "displayName": "DestinationCountry",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -980,6 +1133,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passengerCount": {
           "dataType": {
             "type": "integer"
@@ -989,13 +1151,22 @@
           "required": true,
           "typeClasses": []
         },
-        "transmittedAt": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transmittedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "TransmittedAt",
-          "required": true,
+          "displayName": "TransmittedTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1023,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-air-dcs under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ApisTransmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1146,16 +1309,8 @@
           "cardinality": "ONE",
           "displayName": "loadSheet",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LoadSheet.load-sheet-for-apis.ApisTransmission",
+          "linkTypeRid": "ri.LoadSheet.load-sheet-to-apis-transmission.ApisTransmission",
           "objectTypeApiName": "LoadSheet",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "boardingPasses",
-          "cardinality": "MANY",
-          "displayName": "boardingPasses",
-          "linkTypeRid": "ri.ApisTransmission.apis-passenger-boarding.BoardingPass",
-          "objectTypeApiName": "BoardingPass",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1318,7 @@
         "aliases": [],
         "apiName": "ApisTransmission",
         "datasources": [],
-        "description": "An Advance Passenger Information System transmission record for a flight, carrying passenger identity and travel document data to border authorities.",
+        "description": "An advance passenger information system transmission record for a flight manifest.",
         "displayName": "APIS Transmission",
         "icon": {
           "color": "#2D72D2",
@@ -1179,6 +1334,18 @@
             },
             "displayName": "Acknowledged",
             "rid": "ri.ApisTransmission.acknowledged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ApisTransmission.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1269,6 +1436,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ApisTransmission.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "passengerCount": {
             "dataType": {
               "type": "integer"
@@ -1281,12 +1460,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transmittedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ApisTransmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transmittedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "TransmittedAt",
-            "rid": "ri.ApisTransmission.transmittedAt",
+            "displayName": "TransmittedTimestamp",
+            "rid": "ri.ApisTransmission.transmittedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1327,7 +1518,7 @@
     "BaggageItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,10 +1527,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "baggageItems",
+          "apiName": "checkInRecord",
+          "cardinality": "ONE",
+          "displayName": "checkInRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CheckInRecord.check-in-record-to-baggage-item.BaggageItem",
+          "objectTypeApiName": "CheckInRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "loadSheets",
           "cardinality": "MANY",
-          "displayName": "baggageItems",
-          "linkTypeRid": "ri.BaggageItem.baggage-assigned-to-flight.LoadSheet",
+          "displayName": "loadSheets",
+          "linkTypeRid": "ri.BaggageItem.baggage-item-to-load-sheet.LoadSheet",
           "objectTypeApiName": "LoadSheet",
           "status": "ACTIVE"
         }
@@ -1348,7 +1548,7 @@
         "aliases": [],
         "apiName": "BaggageItem",
         "datasources": [],
-        "description": "A single piece of checked or cabin baggage tracked through acceptance, reconciliation, and loading.",
+        "description": "A single piece of checked or cabin baggage tracked through acceptance and reconciliation.",
         "displayName": "Baggage Item",
         "icon": {
           "color": "#2D72D2",
@@ -1358,12 +1558,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptanceTimestamp": {
+          "acceptedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AcceptanceTimestamp",
-            "rid": "ri.BaggageItem.acceptanceTimestamp",
+            "displayName": "AcceptedTimestamp",
+            "rid": "ri.BaggageItem.acceptedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BaggageItem.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1442,12 +1654,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.BaggageItem.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BaggageItem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Reconciled",
+            "rid": "ri.BaggageItem.reconciled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BaggageItem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1512,7 +1748,7 @@
     "BoardingPass": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1525,17 +1761,8 @@
           "cardinality": "ONE",
           "displayName": "checkInRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CheckInRecord.check-in-has-boarding-pass.BoardingPass",
+          "linkTypeRid": "ri.CheckInRecord.passenger-check-in-to-boarding-pass.BoardingPass",
           "objectTypeApiName": "CheckInRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "apisTransmission",
-          "cardinality": "ONE",
-          "displayName": "apisTransmission",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ApisTransmission.apis-passenger-boarding.BoardingPass",
-          "objectTypeApiName": "ApisTransmission",
           "status": "ACTIVE"
         }
       ],
@@ -1543,7 +1770,7 @@
         "aliases": [],
         "apiName": "BoardingPass",
         "datasources": [],
-        "description": "An issued boarding pass record linking a passenger to a specific flight and seat for departure control.",
+        "description": "An issued boarding pass linked to a passenger check-in event.",
         "displayName": "Boarding Pass",
         "icon": {
           "color": "#2D72D2",
@@ -1553,12 +1780,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boardingGroup": {
+          "boardingZone": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BoardingGroup",
-            "rid": "ri.BoardingPass.boardingGroup",
+            "displayName": "BoardingZone",
+            "rid": "ri.BoardingPass.boardingZone",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BoardingPass.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1625,6 +1864,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gateAssignment": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateAssignment",
+            "rid": "ri.BoardingPass.gateAssignment",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1649,6 +1900,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BoardingPass.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "passengerRef": {
             "dataType": {
               "type": "string"
@@ -1661,12 +1924,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seatAssignment": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeatAssignment",
-            "rid": "ri.BoardingPass.seatAssignment",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BoardingPass.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.BoardingPass.status",
             "status": {
               "type": "active"
             },
@@ -1707,7 +1982,7 @@
     "CheckInRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1719,17 +1994,34 @@
           "apiName": "boardingPasses",
           "cardinality": "MANY",
           "displayName": "boardingPasses",
-          "linkTypeRid": "ri.CheckInRecord.check-in-has-boarding-pass.BoardingPass",
+          "linkTypeRid": "ri.CheckInRecord.passenger-check-in-to-boarding-pass.BoardingPass",
           "objectTypeApiName": "BoardingPass",
           "status": "ACTIVE"
         },
         {
-          "apiName": "turnaroundEvent",
+          "apiName": "baggageItems",
+          "cardinality": "MANY",
+          "displayName": "baggageItems",
+          "linkTypeRid": "ri.CheckInRecord.check-in-record-to-baggage-item.BaggageItem",
+          "objectTypeApiName": "BaggageItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "turnaroundEvent",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TurnaroundEvent.turnaround-covers-flight.CheckInRecord",
-          "objectTypeApiName": "TurnaroundEvent",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-dcs-departure-control-to-repository-anchor.CheckInRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-dcs-departure-control-to-canonical-parent.CheckInRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1737,7 +2029,7 @@
         "aliases": [],
         "apiName": "CheckInRecord",
         "datasources": [],
-        "description": "A passenger check-in event for a specific flight, capturing seat assignment, boarding pass issuance, and check-in status.",
+        "description": "A passenger check-in event at the departure control counter or kiosk.",
         "displayName": "Check-In Record",
         "icon": {
           "color": "#2D72D2",
@@ -1747,24 +2039,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boardingPassIssued": {
+          "baggageCount": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "BoardingPassIssued",
-            "rid": "ri.CheckInRecord.boardingPassIssued",
+            "displayName": "BaggageCount",
+            "rid": "ri.CheckInRecord.baggageCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkInChannel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckInChannel",
-            "rid": "ri.CheckInRecord.checkInChannel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CheckInRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1855,6 +2147,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CheckInRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "passengerRef": {
             "dataType": {
               "type": "string"
@@ -1867,12 +2171,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CheckInRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "seatAssignment": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SeatAssignment",
             "rid": "ri.CheckInRecord.seatAssignment",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specialAssistanceRequested": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SpecialAssistanceRequested",
+            "rid": "ri.CheckInRecord.specialAssistanceRequested",
             "status": {
               "type": "active"
             },
@@ -1913,7 +2241,7 @@
     "LoadSheet": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1922,11 +2250,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "loadSheet",
+          "apiName": "baggageItem",
           "cardinality": "ONE",
-          "displayName": "loadSheet",
+          "displayName": "baggageItem",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BaggageItem.baggage-assigned-to-flight.LoadSheet",
+          "linkTypeRid": "ri.BaggageItem.baggage-item-to-load-sheet.LoadSheet",
           "objectTypeApiName": "BaggageItem",
           "status": "ACTIVE"
         },
@@ -1934,8 +2262,17 @@
           "apiName": "apisTransmissions",
           "cardinality": "MANY",
           "displayName": "apisTransmissions",
-          "linkTypeRid": "ri.LoadSheet.load-sheet-for-apis.ApisTransmission",
+          "linkTypeRid": "ri.LoadSheet.load-sheet-to-apis-transmission.ApisTransmission",
           "objectTypeApiName": "ApisTransmission",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "turnaroundEvent",
+          "cardinality": "ONE",
+          "displayName": "turnaroundEvent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TurnaroundEvent.turnaround-event-to-load-sheet.LoadSheet",
+          "objectTypeApiName": "TurnaroundEvent",
           "status": "ACTIVE"
         }
       ],
@@ -1943,7 +2280,7 @@
         "aliases": [],
         "apiName": "LoadSheet",
         "datasources": [],
-        "description": "A computed load sheet for a flight detailing weight and balance distribution across cargo holds and passenger zones.",
+        "description": "A computed weight-and-balance load sheet for a specific flight departure.",
         "displayName": "Load Sheet",
         "icon": {
           "color": "#2D72D2",
@@ -1953,12 +2290,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "computedAt": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LoadSheet.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ComputedAt",
-            "rid": "ri.LoadSheet.computedAt",
+            "displayName": "ComputedTimestamp",
+            "rid": "ri.LoadSheet.computedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1971,6 +2320,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.LoadSheet.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "departureAirport": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DepartureAirport",
+            "rid": "ri.LoadSheet.departureAirport",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationAirport": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationAirport",
+            "rid": "ri.LoadSheet.destinationAirport",
             "status": {
               "type": "active"
             },
@@ -2001,6 +2374,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedTakeoffWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedTakeoffWeight",
+            "rid": "ri.LoadSheet.estimatedTakeoffWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2025,18 +2410,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fuelKg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FuelKg",
-            "rid": "ri.LoadSheet.fuelKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2049,36 +2422,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinal": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsFinal",
-            "rid": "ri.LoadSheet.isFinal",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LoadSheet.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalPayloadKg": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalPayloadKg",
-            "rid": "ri.LoadSheet.totalPayloadKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trimSetting": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TrimSetting",
-            "rid": "ri.LoadSheet.trimSetting",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LoadSheet.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,6 +2452,18 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.LoadSheet.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Validated",
+            "rid": "ri.LoadSheet.validated",
             "status": {
               "type": "active"
             },
@@ -2119,7 +2492,7 @@
     "TurnaroundEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2128,11 +2501,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "checkInRecords",
+          "apiName": "loadSheets",
           "cardinality": "MANY",
-          "displayName": "checkInRecords",
-          "linkTypeRid": "ri.TurnaroundEvent.turnaround-covers-flight.CheckInRecord",
-          "objectTypeApiName": "CheckInRecord",
+          "displayName": "loadSheets",
+          "linkTypeRid": "ri.TurnaroundEvent.turnaround-event-to-load-sheet.LoadSheet",
+          "objectTypeApiName": "LoadSheet",
           "status": "ACTIVE"
         }
       ],
@@ -2140,7 +2513,7 @@
         "aliases": [],
         "apiName": "TurnaroundEvent",
         "datasources": [],
-        "description": "A tracked event in the aircraft turnaround process, from gate arrival through departure, with timing and status.",
+        "description": "A ground turnaround phase event tracking aircraft servicing between arrivals and departures.",
         "displayName": "Turnaround Event",
         "icon": {
           "color": "#2D72D2",
@@ -2150,12 +2523,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aircraftReg": {
+          "aircraftRegistration": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AircraftReg",
-            "rid": "ri.TurnaroundEvent.aircraftReg",
+            "displayName": "AircraftRegistration",
+            "rid": "ri.TurnaroundEvent.aircraftRegistration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "airportCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AirportCode",
+            "rid": "ri.TurnaroundEvent.airportCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TurnaroundEvent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2198,18 +2595,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventPhase": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventPhase",
-            "rid": "ri.TurnaroundEvent.eventPhase",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "eventTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -2234,18 +2619,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gate": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Gate",
-            "rid": "ri.TurnaroundEvent.gate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2258,12 +2631,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnTime": {
+          "onTime": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOnTime",
-            "rid": "ri.TurnaroundEvent.isOnTime",
+            "displayName": "OnTime",
+            "rid": "ri.TurnaroundEvent.onTime",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TurnaroundEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "phase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Phase",
+            "rid": "ri.TurnaroundEvent.phase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TurnaroundEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2300,54 +2709,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airDcsDepartureControlGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "airDcsDepartureControlGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-dcs-departure-control-to-repository-anchor.CheckInRecord",
+          "objectTypeApiName": "CheckInRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airDcsDepartureControlDomainItems",
+          "cardinality": "MANY",
+          "displayName": "airDcsDepartureControlDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-dcs-departure-control-to-canonical-parent.CheckInRecord",
+          "objectTypeApiName": "CheckInRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAirDcs",
-    "description": "Ontology for airline departure control operations covering check-in, boarding pass issuance, baggage handling, load sheet computation, APIS transmission, and turnaround tracking.",
+    "description": "Ontology for airline departure control covering check-in, boarding pass issuance, baggage acceptance, load sheet computation, APIS transmission, and turnaround tracking.",
     "displayName": "Air DCS Departure Control Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-dcs-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

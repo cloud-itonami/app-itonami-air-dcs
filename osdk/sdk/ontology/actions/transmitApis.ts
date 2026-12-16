@@ -17,6 +17,12 @@ export namespace transmitApis {
       nullable: true;
       type: 'boolean';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +32,7 @@ export namespace transmitApis {
     destinationCountry: {
       displayName: 'DestinationCountry';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -59,16 +65,28 @@ export namespace transmitApis {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     passengerCount: {
       displayName: 'PassengerCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    transmittedAt: {
-      displayName: 'TransmittedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    transmittedTimestamp: {
+      displayName: 'TransmittedTimestamp';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -86,14 +104,16 @@ export namespace transmitApis {
   };
 
   /**
-   * Sends an APIS transmission to border authorities for a flight's passenger manifest.
+   * Transmits advance passenger information to the destination country authority.
    */
   export interface Params {
     readonly acknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly destinationCountry?: ActionParam.PrimitiveType<'string'> | null;
+    readonly destinationCountry: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace transmitApis {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly passengerCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly transmittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly transmittedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace transmitApis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sends an APIS transmission to border authorities for a flight's passenger manifest.
+     * Transmits advance passenger information to the destination country authority.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transmitApis.Params,
@@ -132,29 +156,32 @@ export namespace transmitApis {
 }
 
 /**
- * Sends an APIS transmission to border authorities for a flight's passenger manifest.
+ * Transmits advance passenger information to the destination country authority.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [acknowledged]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [destinationCountry]
+ * @param {ActionParam.PrimitiveType<"string">} destinationCountry
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} passengerCount
- * @param {ActionParam.PrimitiveType<"timestamp">} transmittedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [transmittedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface transmitApis extends ActionDefinition<transmitApis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transmitApis';
-    description: "Sends an APIS transmission to border authorities for a flight's passenger manifest.";
+    description: 'Transmits advance passenger information to the destination country authority.';
     displayName: 'Transmit APIS';
     modifiedEntities: {
       ApisTransmission: {

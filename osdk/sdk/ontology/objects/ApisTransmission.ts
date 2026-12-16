@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LoadSheet } from './LoadSheet.js';
-import type { BoardingPass } from './BoardingPass.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +18,7 @@ import type {
 export namespace ApisTransmission {
   export type PropertyKeys =
     | 'acknowledged'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'destinationCountry'
     | 'egressPermitted'
@@ -26,13 +26,14 @@ export namespace ApisTransmission {
     | 'executionMode'
     | 'flightNumber'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'passengerCount'
-    | 'transmittedAt'
+    | 'repositoryAnchorId'
+    | 'transmittedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly boardingPasses: BoardingPass.ObjectSet;
     readonly loadSheet: $SingleLinkAccessor<LoadSheet>;
   }
 
@@ -43,6 +44,12 @@ export namespace ApisTransmission {
      *   display name: 'Acknowledged'
      */
     readonly acknowledged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +95,27 @@ export namespace ApisTransmission {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PassengerCount'
      */
     readonly passengerCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly transmittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransmittedTimestamp'
+     */
+    readonly transmittedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface ApisTransmission extends $ObjectTypeDefinition {
     strictProps: ApisTransmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ApisTransmission';
-    description: 'An Advance Passenger Information System transmission record for a flight, carrying passenger identity and travel document data to border authorities.';
+    description: 'An advance passenger information system transmission record for a flight manifest.';
     displayName: 'APIS Transmission';
     icon: {
       type: 'blueprint';
@@ -148,13 +167,12 @@ export interface ApisTransmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      boardingPasses: $ObjectMetadata.Link<BoardingPass, true>;
       loadSheet: $ObjectMetadata.Link<LoadSheet, false>;
     };
     pluralDisplayName: '';
@@ -167,6 +185,12 @@ export interface ApisTransmission extends $ObjectTypeDefinition {
        *   display name: 'Acknowledged'
        */
       acknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +236,27 @@ export interface ApisTransmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PassengerCount'
        */
       passengerCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      transmittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransmittedTimestamp'
+       */
+      transmittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

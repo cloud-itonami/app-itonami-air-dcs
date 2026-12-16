@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-air-dcs under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objCheckInRecord = defineObject({
   apiName: "CheckInRecord",
   displayName: "Check-In Record",
   pluralDisplayName: "Check-In Records",
-  description: "A passenger check-in event for a specific flight, capturing seat assignment, boarding pass issuance, and check-in status.",
+  description: "A passenger check-in event at the departure control counter or kiosk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,110 +137,16 @@ export const objCheckInRecord = defineObject({
     passengerRef: str(),
     flightNumber: str(),
     seatAssignment: str(),
-    boardingPassIssued: bool(),
     checkInTimestamp: ts(),
-    checkInChannel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBaggageItem = defineObject({
-  apiName: "BaggageItem",
-  displayName: "Baggage Item",
-  pluralDisplayName: "Baggage Items",
-  description: "A single piece of checked or cabin baggage tracked through acceptance, reconciliation, and loading.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    tagNumber: str(),
-    weightKg: dbl(),
-    flightNumber: str(),
-    status: str(),
-    acceptanceTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLoadSheet = defineObject({
-  apiName: "LoadSheet",
-  displayName: "Load Sheet",
-  pluralDisplayName: "Load Sheets",
-  description: "A computed load sheet for a flight detailing weight and balance distribution across cargo holds and passenger zones.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    flightNumber: str(),
-    totalPayloadKg: dbl(),
-    fuelKg: dbl(),
-    trimSetting: dbl(),
-    computedAt: ts(),
-    isFinal: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objApisTransmission = defineObject({
-  apiName: "ApisTransmission",
-  displayName: "APIS Transmission",
-  pluralDisplayName: "APIS Transmissions",
-  description: "An Advance Passenger Information System transmission record for a flight, carrying passenger identity and travel document data to border authorities.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    flightNumber: str(),
-    passengerCount: int(),
-    transmittedAt: ts(),
-    acknowledged: bool(),
-    destinationCountry: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTurnaroundEvent = defineObject({
-  apiName: "TurnaroundEvent",
-  displayName: "Turnaround Event",
-  pluralDisplayName: "Turnaround Events",
-  description: "A tracked event in the aircraft turnaround process, from gate arrival through departure, with timing and status.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    aircraftReg: str(),
-    gate: str(),
-    eventPhase: str(),
-    eventTimestamp: ts(),
-    isOnTime: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    baggageCount: int(),
+    specialAssistanceRequested: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,7 +156,7 @@ export const objBoardingPass = defineObject({
   apiName: "BoardingPass",
   displayName: "Boarding Pass",
   pluralDisplayName: "Boarding Passes",
-  description: "An issued boarding pass record linking a passenger to a specific flight and seat for departure control.",
+  description: "An issued boarding pass linked to a passenger check-in event.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -214,20 +164,133 @@ export const objBoardingPass = defineObject({
     entityId: str(),
     passengerRef: str(),
     flightNumber: str(),
-    seatAssignment: str(),
+    gateAssignment: str(),
+    boardingZone: str(),
     issuanceTimestamp: ts(),
-    boardingGroup: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCheckInHasBoardingPass = defineLink({
-  apiName: "checkInHasBoardingPass",
+export const objBaggageItem = defineObject({
+  apiName: "BaggageItem",
+  displayName: "Baggage Item",
+  pluralDisplayName: "Baggage Items",
+  description: "A single piece of checked or cabin baggage tracked through acceptance and reconciliation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    tagNumber: str(),
+    weightKg: dbl(),
+    flightNumber: str(),
+    acceptedTimestamp: ts(),
+    reconciled: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objLoadSheet = defineObject({
+  apiName: "LoadSheet",
+  displayName: "Load Sheet",
+  pluralDisplayName: "Load Sheets",
+  description: "A computed weight-and-balance load sheet for a specific flight departure.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    flightNumber: str(),
+    departureAirport: str(),
+    destinationAirport: str(),
+    estimatedTakeoffWeight: dbl(),
+    computedTimestamp: ts(),
+    validated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objApisTransmission = defineObject({
+  apiName: "ApisTransmission",
+  displayName: "APIS Transmission",
+  pluralDisplayName: "APIS Transmissions",
+  description: "An advance passenger information system transmission record for a flight manifest.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    flightNumber: str(),
+    destinationCountry: str(),
+    passengerCount: int(),
+    transmittedTimestamp: ts(),
+    acknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTurnaroundEvent = defineObject({
+  apiName: "TurnaroundEvent",
+  displayName: "Turnaround Event",
+  pluralDisplayName: "Turnaround Events",
+  description: "A ground turnaround phase event tracking aircraft servicing between arrivals and departures.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    aircraftRegistration: str(),
+    airportCode: str(),
+    phase: str(),
+    eventTimestamp: ts(),
+    onTime: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkPassengerCheckInToBoardingPass = defineLink({
+  apiName: "passengerCheckInToBoardingPass",
   one: {
     object: objCheckInRecord,
     metadata: {
@@ -249,10 +312,10 @@ export const linkCheckInHasBoardingPass = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBaggageAssignedToFlight = defineLink({
-  apiName: "baggageAssignedToFlight",
+export const linkCheckInRecordToBaggageItem = defineLink({
+  apiName: "checkInRecordToBaggageItem",
   one: {
-    object: objBaggageItem,
+    object: objCheckInRecord,
     metadata: {
       apiName: "baggageItems",
       displayName: "baggageItems",
@@ -261,19 +324,42 @@ export const linkBaggageAssignedToFlight = defineLink({
     },
   },
   toMany: {
-    object: objLoadSheet,
+    object: objBaggageItem,
     metadata: {
-      apiName: "loadSheet",
-      displayName: "loadSheet",
-      pluralDisplayName: "loadSheet",
+      apiName: "checkInRecord",
+      displayName: "checkInRecord",
+      pluralDisplayName: "checkInRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLoadSheetForApis = defineLink({
-  apiName: "loadSheetForApis",
+export const linkBaggageItemToLoadSheet = defineLink({
+  apiName: "baggageItemToLoadSheet",
+  one: {
+    object: objBaggageItem,
+    metadata: {
+      apiName: "loadSheets",
+      displayName: "loadSheets",
+      pluralDisplayName: "loadSheets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLoadSheet,
+    metadata: {
+      apiName: "baggageItem",
+      displayName: "baggageItem",
+      pluralDisplayName: "baggageItem",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkLoadSheetToApisTransmission = defineLink({
+  apiName: "loadSheetToApisTransmission",
   one: {
     object: objLoadSheet,
     metadata: {
@@ -295,19 +381,19 @@ export const linkLoadSheetForApis = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTurnaroundCoversFlight = defineLink({
-  apiName: "turnaroundCoversFlight",
+export const linkTurnaroundEventToLoadSheet = defineLink({
+  apiName: "turnaroundEventToLoadSheet",
   one: {
     object: objTurnaroundEvent,
     metadata: {
-      apiName: "checkInRecords",
-      displayName: "checkInRecords",
-      pluralDisplayName: "checkInRecords",
+      apiName: "loadSheets",
+      displayName: "loadSheets",
+      pluralDisplayName: "loadSheets",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCheckInRecord,
+    object: objLoadSheet,
     metadata: {
       apiName: "turnaroundEvent",
       displayName: "turnaroundEvent",
@@ -318,34 +404,57 @@ export const linkTurnaroundCoversFlight = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkApisPassengerBoarding = defineLink({
-  apiName: "apisPassengerBoarding",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "airDcsDepartureControlToRepositoryAnchor",
   one: {
-    object: objApisTransmission,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "boardingPasses",
-      displayName: "boardingPasses",
-      pluralDisplayName: "boardingPasses",
+      apiName: "airDcsDepartureControlGovernedRecords",
+      displayName: "airDcsDepartureControlGovernedRecords",
+      pluralDisplayName: "airDcsDepartureControlGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBoardingPass,
+    object: objCheckInRecord,
     metadata: {
-      apiName: "apisTransmission",
-      displayName: "apisTransmission",
-      pluralDisplayName: "apisTransmission",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionIssueBoardingPass = defineCreateObjectAction({
-  objectType: objBoardingPass,
-  apiName: "issue-boarding-pass",
-  displayName: "Issue Boarding Pass",
-  description: "Issues a boarding pass for a passenger on a given flight, assigning a seat and boarding group.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "airDcsDepartureControlToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "airDcsDepartureControlDomainItems",
+      displayName: "airDcsDepartureControlDomainItems",
+      pluralDisplayName: "airDcsDepartureControlDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCheckInRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionProcessCheckIn = defineCreateObjectAction({
+  objectType: objCheckInRecord,
+  apiName: "process-check-in",
+  displayName: "Process Check-In",
+  description: "Processes a passenger check-in, assigning a seat and recording baggage count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -360,11 +469,30 @@ export const actionIssueBoardingPass = defineCreateObjectAction({
   },
 });
 
+export const actionIssueBoardingPass = defineCreateObjectAction({
+  objectType: objBoardingPass,
+  apiName: "issue-boarding-pass",
+  displayName: "Issue Boarding Pass",
+  description: "Issues a boarding pass for a checked-in passenger with gate and zone assignment.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    passengerRef: reqStr(),
+    flightNumber: reqStr(),
+    gateAssignment: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionAcceptBaggage = defineCreateObjectAction({
   objectType: objBaggageItem,
   apiName: "accept-baggage",
   displayName: "Accept Baggage",
-  description: "Accepts a piece of baggage for a flight, recording weight and assigning a tag number.",
+  description: "Accepts a baggage item at the departure counter and assigns a tag number.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -383,13 +511,13 @@ export const actionComputeLoadSheet = defineCreateObjectAction({
   objectType: objLoadSheet,
   apiName: "compute-load-sheet",
   displayName: "Compute Load Sheet",
-  description: "Computes or recomputes the weight-and-balance load sheet for a flight based on passenger and baggage data.",
+  description: "Computes weight-and-balance for a flight based on accepted baggage and passenger manifest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     flightNumber: reqStr(),
-    totalPayloadKg: reqDbl(),
-    fuelKg: reqDbl(),
+    departureAirport: reqStr(),
+    destinationAirport: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,13 +530,13 @@ export const actionTransmitApis = defineCreateObjectAction({
   objectType: objApisTransmission,
   apiName: "transmit-apis",
   displayName: "Transmit APIS",
-  description: "Sends an APIS transmission to border authorities for a flight's passenger manifest.",
+  description: "Transmits advance passenger information to the destination country authority.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     flightNumber: reqStr(),
+    destinationCountry: reqStr(),
     passengerCount: reqInt(),
-    transmittedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,32 +549,13 @@ export const actionAdvanceTurnaroundPhase = defineCreateObjectAction({
   objectType: objTurnaroundEvent,
   apiName: "advance-turnaround-phase",
   displayName: "Advance Turnaround Phase",
-  description: "Records the progression of an aircraft through a turnaround phase with timing data.",
+  description: "Advances the aircraft turnaround to the next servicing phase.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    aircraftReg: reqStr(),
-    gate: reqStr(),
-    eventPhase: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionProcessCheckIn = defineCreateObjectAction({
-  objectType: objCheckInRecord,
-  apiName: "process-check-in",
-  displayName: "Process Check-In",
-  description: "Processes a passenger check-in for a flight, triggering seat assignment and boarding pass issuance.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    passengerRef: reqStr(),
-    flightNumber: reqStr(),
-    seatAssignment: reqStr(),
+    aircraftRegistration: reqStr(),
+    airportCode: reqStr(),
+    phase: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
